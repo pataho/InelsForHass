@@ -43,6 +43,11 @@
         }
     },
     "entity": {
+        "button": {
+            "shutter_scene": {
+                "name": "Activate shutter scene"
+            }
+        },
         "climate": {
             "heat_control": {
                 "state_attributes": {

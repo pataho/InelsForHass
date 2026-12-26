@@ -45,6 +45,7 @@ DEVICE_MODELS = {
 }
 
 PLATFORMS = [
+    Platform.BUTTON,
     Platform.CLIMATE,
     Platform.COVER,
     Platform.LIGHT,

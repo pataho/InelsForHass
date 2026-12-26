@@ -43,6 +43,11 @@
         }
     },
     "entity": {
+        "button": {
+            "shutter_scene": {
+                "name": "Aktivovat scénu žaluzie"
+            }
+        },
         "climate": {
             "heat_control": {
                 "state_attributes": {
