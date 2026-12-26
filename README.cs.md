@@ -1,3 +1,5 @@
+> **Testovací verze 0.7.0rc2** · V HACS vyberte přímo tuto verzi. Fork používá stejnou složku `inels_rpc` jako původní integrace. Ponechte nainstalovanou pouze jednu kopii.
+
 <p align="center">
   <img src="custom_components/inels_rpc/brand/icon@2x.png" alt="InelsForHass" width="128">
 </p>
@@ -10,11 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JH-Soft-Technology/InelsForHass/releases"><img src="https://img.shields.io/github/v/release/JH-Soft-Technology/InelsForHass?color=41BDF5" alt="Release"></a>
+  <a href="https://github.com/pataho/InelsForHass/releases"><img src="https://img.shields.io/github/v/release/pataho/InelsForHass?color=41BDF5" alt="Release"></a>
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5" alt="HACS"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2025.3%2B-41BDF5" alt="Home Assistant">
-  <a href="https://github.com/JH-Soft-Technology/InelsForHass/actions/workflows/validate.yml"><img src="https://github.com/JH-Soft-Technology/InelsForHass/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/JH-Soft-Technology/InelsForHass" alt="Licence"></a>
+  <a href="https://github.com/pataho/InelsForHass/actions/workflows/validate.yml"><img src="https://github.com/pataho/InelsForHass/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pataho/InelsForHass" alt="Licence"></a>
 </p>
 
 <p align="center">🌐 <a href="README.md">English version</a></p>
@@ -35,7 +37,7 @@
 
 - Nastavení z UI (config flow), bez YAML.
 - Lokální dotazování každých 5 s, bez cloudu.
-- Používá knihovnu [`pyinels`](https://github.com/JH-Soft-Technology/pyinels).
+- Používá knihovnu [`pyinels`](https://github.com/pataho/pyinels).
 
 **Plánováno:** meteostanice, rádio Lara.
 
@@ -56,9 +58,9 @@ Integrace komunikuje s **iNELS Connection Serverem**, ne přímo s centrální j
 
 ### 1. Instalace přes HACS
 
-[![Otevřít repozitář v HACS ve vašem Home Assistantu.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=JH-Soft-Technology&repository=InelsForHass&category=integration)
+[![Otevřít repozitář v HACS ve vašem Home Assistantu.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pataho&repository=InelsForHass&category=integration)
 
-Nebo ručně: **HACS → ⋮ → Vlastní repozitáře** → `https://github.com/JH-Soft-Technology/InelsForHass`, typ **Integrace** → stáhnout **Inels over XMLRPC** → restartovat Home Assistant.
+Nebo ručně: **HACS → ⋮ → Vlastní repozitáře** → `https://github.com/pataho/InelsForHass`, typ **Integrace** → stáhnout **Inels over XMLRPC** → restartovat Home Assistant.
 
 <details><summary>Ruční instalace bez HACS</summary>
 
@@ -210,7 +212,7 @@ Typ senzoru se určí podle názvu (na velikosti písmen nezáleží, slovo mů�
 
 ## 🐞 Chyby a návrhy
 
-Narazili jste na chybu nebo vám chybí zařízení? [Založte issue](https://github.com/JH-Soft-Technology/InelsForHass/issues) a přiložte verzi Home Assistantu, verzi integrace a ladicí log.
+Narazili jste na chybu nebo vám chybí zařízení? [Založte issue](https://github.com/pataho/InelsForHass/issues) a přiložte verzi Home Assistantu, verzi integrace a ladicí log.
 
 ## 📄 Licence
 
