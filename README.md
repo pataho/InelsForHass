@@ -1,3 +1,5 @@
+> **Release candidate 0.7.0rc3** · Select this version explicitly in HACS. This fork uses the same `inels_rpc` directory as upstream. Keep only one copy installed.
+
 <p align="center">
   <img src="custom_components/inels_rpc/brand/icon@2x.png" alt="InelsForHass" width="128">
 </p>
@@ -10,11 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JH-Soft-Technology/InelsForHass/releases"><img src="https://img.shields.io/github/v/release/JH-Soft-Technology/InelsForHass?color=41BDF5" alt="Release"></a>
+  <a href="https://github.com/pataho/InelsForHass/releases"><img src="https://img.shields.io/github/v/release/pataho/InelsForHass?color=41BDF5" alt="Release"></a>
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5" alt="HACS"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2025.3%2B-41BDF5" alt="Home Assistant">
-  <a href="https://github.com/JH-Soft-Technology/InelsForHass/actions/workflows/validate.yml"><img src="https://github.com/JH-Soft-Technology/InelsForHass/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/JH-Soft-Technology/InelsForHass" alt="License"></a>
+  <a href="https://github.com/pataho/InelsForHass/actions/workflows/validate.yml"><img src="https://github.com/pataho/InelsForHass/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pataho/InelsForHass" alt="License"></a>
 </p>
 
 <p align="center">🌐 <a href="README.cs.md">Česká verze</a></p>
@@ -35,7 +37,7 @@
 
 - Set up from the UI (config flow), no YAML.
 - Local polling every 5 s, no cloud.
-- Uses the [`pyinels`](https://github.com/JH-Soft-Technology/pyinels) library.
+- Uses the [`pyinels`](https://github.com/pataho/pyinels) library.
 
 **Planned:** weather stations, Lara radio.
 
@@ -56,9 +58,9 @@ The integration talks to the **iNELS Connection Server**, not to the central uni
 
 ### 1. Install via HACS
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=JH-Soft-Technology&repository=InelsForHass&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pataho&repository=InelsForHass&category=integration)
 
-Or manually: **HACS → ⋮ → Custom repositories** → `https://github.com/JH-Soft-Technology/InelsForHass`, type **Integration** → download **Inels over XMLRPC** → restart Home Assistant.
+Or manually: **HACS → ⋮ → Custom repositories** → `https://github.com/pataho/InelsForHass`, type **Integration** → download **Inels over XMLRPC** → restart Home Assistant.
 
 <details><summary>Manual installation without HACS</summary>
 
@@ -88,7 +90,8 @@ When the Connection Server gets a new IP address or port, open **Settings → De
 - The existing entry is migrated automatically, nothing has to be set up again.
 - **Entity IDs do not change**, so automations, scripts and dashboards keep working.
 - The **displayed names** follow the Home Assistant naming rules now: the main entity of a device has the device name, the room temperature sensor is shown as `<regulator> Room temperature` (previously `<regulator> temperature`). Names you changed yourself are kept.
-- In the device registry the model shows the iNELS device type (`light`, `switch`, `door`, `shutter`, `heat-control`) and the manufacturer is ELKO EP.
+- In the device registry the model shows the iNELS device type (`light`, `switch`, `door`, `shutters`, `shutters_v2`, `heat-control`) and the manufacturer is ELKO EP.
+- The shutter model and `inels_source_type` show the Connection Server format. If both formats share a movement pair, one cover keeps its original ID and shows `shutters_v2`, even without tilt or scene triggers.
 - Shutters no longer report a made-up position (the central unit does not know it), so the close button is not disabled after a restart.
 
 ---
@@ -210,7 +213,7 @@ The type of the sensor comes from the name (case is ignored, the word can be at 
 
 ## 🐞 Issues
 
-Found a bug or missing a device? [Open an issue](https://github.com/JH-Soft-Technology/InelsForHass/issues) and include the Home Assistant version, the integration version and the debug log.
+Found a bug or missing a device? [Open an issue](https://github.com/pataho/InelsForHass/issues) and include the Home Assistant version, the integration version and the debug log.
 
 ## 📄 License
 
