@@ -14,7 +14,7 @@
     "pyinels"
   ],
   "requirements": [
-    "pyinels @ https://github.com/pataho/pyinels/archive/4952519d3060a8cae394e6a46880bc4c561b6754.zip"
+    "pyinels @ https://github.com/pataho/pyinels/archive/c6ed9643b0833a6ca35dd6d4ca79330f6cc8cefa.zip"
   ],
   "version": "0.6.0"
 }

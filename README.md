@@ -174,6 +174,7 @@ The type of the sensor comes from the name (case is ignored, the word can be at 
 
 ## ⚠️ Known limitations
 
+- **Stop shutters with the opposite command** is an opt-in setting under Configure for all shutters on the entry. Only enable it if both opposite commands stop travel and the direction bits stay active during movement. Stop reads the live bits and skips idle shutters. Delayed feedback or a change in direction between reading and writing can still cause movement.
 - Shutters report neither position nor slat angle. For `shutters_v2`, each configured direction adds a tilt action (`cover.open_cover_tilt` for `Tilt_Up`, `cover.close_cover_tilt` for `Tilt_Down`). Each call sends one trigger. The controller must handle pulse timing and reset.
 - If duplicate entries for the same pair of movement variables disagree on a tilt trigger, only that direction is disabled. Correct the mapping in Connection Server and reload the integration.
 - **Activate shutter scene** sends a single `1` to `Scene` (labelled `tear` on some servers). The controller defines the action and must reset the trigger. Verify the scene before using it. The button is omitted if the trigger is missing, conflicting, shared by different shutters or also used for movement or tilt.

@@ -74,3 +74,34 @@ async def test_tilt_services(hass, mock_config_entry, mock_api):
             mock_api.getAllDevices.return_value[0], {trigger: 1}
         )
         assert hass.states.get("cover.blind").state == state.state
+
+
+async def test_stop_option(hass, init_integration, mock_api):
+    """Choose live opposite stop in the UI and revert without a restart."""
+    entry = init_integration
+
+    async def configure(enabled):
+        form = await hass.config_entries.options.async_init(entry.entry_id)
+        assert form["step_id"] == "variables"
+        await hass.config_entries.options.async_configure(
+            form["flow_id"], user_input={"stop_with_opposite": enabled, "variables": ""}
+        )
+        await hass.async_block_till_done()
+
+    async def stop():
+        await hass.services.async_call(
+            "cover", "stop_cover", {"entity_id": "cover.blind"}, blocking=True
+        )
+
+    await configure(True)
+    mock_api.write.reset_mock()
+    for up, down in ((1, 0), (0, 1)):
+        mock_api.read.return_value = {"Sh_up": up, "Sh_down": down}
+        await stop()
+        assert mock_api.write.call_args.args[1] == {"Sh_up": down, "Sh_down": up}
+    mock_api.read.return_value = {"Sh_up": 0, "Sh_down": 0}
+    await stop()
+    assert mock_api.write.call_count == 2
+    await configure(False)
+    await stop()
+    assert mock_api.write.call_args.args[1] == {"Sh_up": 0, "Sh_down": 0}

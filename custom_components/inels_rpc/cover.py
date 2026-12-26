@@ -15,7 +15,7 @@ from pyinels.const import STATE_CLOSED, STATE_CLOSING, STATE_OPENING
 from pyinels.device.pyShutter import pyShutter
 
 from . import InelsConfigEntry
-from .const import TYPE_SHUTTER
+from .const import CONF_STOP_OPPOSITE, TYPE_SHUTTER
 from .entity import InelsEntity
 
 PARALLEL_UPDATES = 1
@@ -85,6 +85,12 @@ class InelsShutter(InelsEntity, CoverEntity):
 
     async def async_stop_cover(self, **kwargs: Any) -> None:
         """Stop the shutter."""
+        options = self.coordinator.config_entry.options
+        if options.get(CONF_STOP_OPPOSITE, False):
+            # Keep the direction read and write under one coordinator lock.
+            await self._async_write(self.device.stop_with_opposite)
+            await self.coordinator.async_request_refresh()
+            return
         await self._async_command(self.device.stop)
 
     async def async_open_cover_tilt(self, **kwargs: Any) -> None:
