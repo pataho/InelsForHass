@@ -44,5 +44,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: python -m pip install pytest-homeassistant-custom-component pyinels==0.8.0
+      - run: python -m pip install pytest-homeassistant-custom-component "pyinels @ https://github.com/pataho/pyinels/archive/c55d3cf44ac8a3a89a420cf7137053e02192497e.zip"
       - run: pytest -q --cov=custom_components.inels_rpc --cov-report=term-missing
