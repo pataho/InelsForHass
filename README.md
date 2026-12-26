@@ -174,6 +174,7 @@ The type of the sensor comes from the name (case is ignored, the word can be at 
 ## ⚠️ Known limitations
 
 - Shutters report neither position nor slat angle. For `shutters_v2`, each configured direction adds a tilt action (`cover.open_cover_tilt` for `Tilt_Up`, `cover.close_cover_tilt` for `Tilt_Down`). Each call sends one trigger. The controller must handle pulse timing and reset.
+- If duplicate entries for the same pair of movement variables disagree on a tilt trigger, only that direction is disabled. Correct the mapping in Connection Server and reload the integration.
 - The target temperature of the heating is read-only (see [Heating](#️-heating)).
 - The integration polls; changes made elsewhere (wall switches, iNELS apps) show up within 5 seconds.
 - Only devices of the types listed in [Features](#-features) are supported.

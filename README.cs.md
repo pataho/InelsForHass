@@ -174,6 +174,7 @@ Typ senzoru se určí podle názvu (na velikosti písmen nezáleží, slovo mů�
 ## ⚠️ Známá omezení
 
 - Poloha žaluzií ani úhel lamel nejsou známy. U `shutters_v2` se podle dostupných směrů zobrazí akce `cover.open_cover_tilt` (`Tilt_Up`) a `cover.close_cover_tilt` (`Tilt_Down`). Každé volání odešle jeden povel. Délku impulzu a vynulování musí zajistit centrální jednotka.
+- Pokud mají záznamy se stejnou dvojicí proměnných pro pohyb různé povely pro náklon v jednom směru, integrace vypne pouze tento směr. Po opravě přiřazení v Connection Serveru integraci znovu načtěte.
 - Žádaná teplota topení je jen pro čtení (viz [Vytápění](#️-vytápění)).
 - Integrace se dotazuje periodicky; změny provedené jinde (vypínače, aplikace iNELS) se projeví do 5 sekund.
 - Podporovány jsou jen typy zařízení uvedené v sekci [Co umí](#-co-umí).
